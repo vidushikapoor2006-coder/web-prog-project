@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feedback & Contact</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    // Save name in cookie
+    function saveName() {
+      let name = document.getElementById("name").value.trim();
+      document.cookie = "username=" + encodeURIComponent(name) + "; path=/";
+    }
+
+    // Show cookie name when page loads
+    function getCookie() {
+      let cookies = document.cookie.split(";");
+      for (let i = 0; i < cookies.length; i++) {
+        let c = cookies[i].trim();
+        if (c.indexOf("username=") == 0) {
+          let name = decodeURIComponent(c.substring(9));
+          document.getElementById("welcome").innerHTML = "Welcome back, " + name + "!";
+        }
+      }
+    }
+
+    // Form validation
+    function validateForm() {
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let age = document.getElementById("age").value;
+      let feedback = document.getElementById("feedback").value.trim();
+
+      // Name validation
+      if (name === "") {
+        alert("Please enter your name.");
+        return false;
+      }
+
+      // Email validation
+      if (email === "") {
+        alert("Please enter your email.");
+        return false;
+      }
+      // Simple email regex
+      let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        alert("Please enter a valid email address.");
+        return false;
+      }
+
+      // Age validation
+      if (age === "" || age < 5 || age > 100) {
+        alert("Please enter a valid age between 5 and 100.");
+        return false;
+      }
+
+      // Radio button validation
+      let topics = document.getElementsByName("topic");
+      let topicSelected = false;
+      for (let t of topics) {
+        if (t.checked) topicSelected = true;
+      }
+      if (!topicSelected) {
+        alert("Please select a topic you enjoyed most.");
+        return false;
+      }
+
+      // Checkbox validation
+      let features = document.getElementsByName("feature");
+      let featureSelected = false;
+      for (let f of features) {
+        if (f.checked) featureSelected = true;
+      }
+      if (!featureSelected) {
+        alert("Please select at least one feature you liked.");
+        return false;
+      }
+
+      // Feedback validation
+      if (feedback === "") {
+        alert("Please provide your feedback.");
+        return false;
+      }
+
+      // Save name to cookie and show welcome
+      saveName();
+      getCookie();
+
+      alert("Feedback submitted successfully!");
+      return false; // prevent actual form submission for demo
+    }
+  </script>
+</head>
+
+<body onload="getCookie()">
+
+<header>
+  <h1>Feedback & Contact</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="register.html">Register</a>
+    <a href="sun.html">Sun</a>
+    <a href="planets.html">Planets</a>
+    <a href="eclipse.html">Eclipse</a>
+    <a href="learning.html">Learning</a>
+    <a href="assessment.html">Assessment</a>
+    <a href="feedback_contact.html">Feedback/Contact</a>
+  </nav>
+</header>
+
+<section class="box">
+
+  <h2>Feedback Form</h2>
+  <p id="welcome"></p>
+
+  <form onsubmit="return validateForm()">
+
+    <label for="name">Name:</label><br>
+    <input type="text" id="name" name="name" required>
+    <br><br>
+
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email" required>
+    <br><br>
+
+    <label for="age">Age:</label><br>
+    <input type="number" id="age" name="age" min="5" max="100">
+    <br><br>
+
+    Which topic did you enjoy most?<br>
+    <label><input type="radio" name="topic" value="Sun"> Sun</label>
+    <label><input type="radio" name="topic" value="Planets"> Planets</label>
+    <label><input type="radio" name="topic" value="Eclipse"> Eclipse</label>
+    <br><br>
+
+    Which features did you like?<br>
+    <label><input type="checkbox" name="feature" value="Videos"> Videos</label>
+    <label><input type="checkbox" name="feature" value="Quiz"> Quiz</label>
+    <label><input type="checkbox" name="feature" value="Images"> Images</label>
+    <label><input type="checkbox" name="feature" value="Animations"> Animations</label>
+    <br><br>
+
+    Rate this website (1–10):<br>
+    <input type="range" name="rating" min="1" max="10" step="1" style="width:300px;">
+    <div style="width:300px; display:flex; justify-content:space-between;">
+      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+      <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+    </div>
+    <br>
+
+    <label for="class">Select your class:</label><br>
+    <select id="class" name="class">
+      <option value="">Choose</option>
+      <option>6th</option>
+      <option>7th</option>
+      <option>8th</option>
+      <option>9th</option>
+      <option>10th</option>
+    </select>
+    <br><br>
+
+    <label for="feedback">Your Feedback:</label><br>
+    <textarea id="feedback" name="feedback" rows="5" required></textarea>
+    <br><br>
+
+    <input type="submit" value="Send Feedback">
+
+  </form>
+
+  <h2>Contact Us</h2>
+  <p>Email: solarsystem@gmail.com</p>
+  <p>Phone: 9876543210</p>
+  <p>Address: Science Learning Center</p>
+
+</section>
+
+<footer>
+  © 2026 Solar System Project
+</footer>
+
+</body>
+</html>
