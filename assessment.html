@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Assessment</title>
+<link rel="stylesheet" href="styles.css">
+
+<style>
+
+#timer{
+font-size:20px;
+font-weight:bold;
+color:red;
+margin-bottom:20px;
+}
+
+#quizForm{
+display:none;
+}
+
+#timer{
+display:none;
+}
+
+#result{
+margin-top:20px;
+font-size:20px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Assessment</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="register.html">Register</a>
+<a href="sun.html">Sun</a>
+<a href="planets.html">Planets</a>
+<a href="eclipse.html">Eclipse</a>
+<a href="learning.html">Learning</a>
+<a href="assessment.html">Assessment</a>
+<a href="feedback_contact.html">Feedback/Contact</a>
+</nav>
+
+</header>
+
+
+<section class="box">
+
+<h2>Space Quiz</h2>
+
+<button onclick="startQuiz()">Start Test</button>
+
+<div id="timer">Time Left: 02:00</div>
+
+<form id="quizForm">
+
+<p>1. Which planet is closest to the Sun?</p>
+
+<label>
+<input type="radio" name="q1" value="Mercury"> Mercury
+</label>
+
+<label>
+<input type="radio" name="q1" value="Earth"> Earth
+</label>
+
+<br><br>
+
+
+<p>2. Solar eclipse occurs when?</p>
+
+<label>
+<input type="radio" name="q2" value="Moon blocks Sun"> Moon blocks Sun
+</label>
+
+<label>
+<input type="radio" name="q2" value="Earth blocks Moon"> Earth blocks Moon
+</label>
+
+<br><br>
+
+
+<p>3. Which of the following are gas giants?</p>
+
+<label>
+<input type="checkbox" name="q3" value="Jupiter"> Jupiter
+</label>
+
+<label>
+<input type="checkbox" name="q3" value="Saturn"> Saturn
+</label>
+
+<label>
+<input type="checkbox" name="q3" value="Mars"> Mars
+</label>
+
+<br><br>
+
+
+<p>4. The largest planet in the Solar System is:</p>
+<input type="text" id="q4">
+
+<br><br>
+
+
+<p>5. Name the galaxy that contains our Solar System:</p>
+<input type="text" id="q5">
+
+<br><br>
+
+<button type="button" onclick="submitQuiz()">Submit</button>
+
+</form>
+
+<div id="result"></div>
+<div id="answers" style="display:none; margin-top:20px;">
+
+<h3>Correct Answers</h3>
+
+<p>1. Mercury</p>
+<p>2. Moon blocks Sun</p>
+<p>3. Jupiter and Saturn</p>
+<p>4. Jupiter</p>
+<p>5. Milky Way Galaxy</p>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Solar System Project
+</footer>
+
+
+<script>
+
+let time = 120;
+let timer;
+
+
+/* START BUTTON */
+
+function startQuiz(){
+
+document.getElementById("quizForm").style.display="block";
+document.getElementById("timer").style.display="block";
+
+timer = setInterval(function(){
+
+let minutes = Math.floor(time/60);
+let seconds = time%60;
+
+seconds = seconds < 10 ? "0"+seconds : seconds;
+
+document.getElementById("timer").innerHTML =
+"Time Left: " + minutes + ":" + seconds;
+
+time--;
+
+if(time < 0){
+clearInterval(timer);
+submitQuiz();
+}
+
+},1000);
+
+}
+
+
+
+/* QUIZ SCORING */
+
+function submitQuiz(){
+
+clearInterval(timer);
+
+let score = 0;
+
+let q1 = document.querySelector('input[name="q1"]:checked');
+if(q1 && q1.value === "Mercury") score++;
+
+let q2 = document.querySelector('input[name="q2"]:checked');
+if(q2 && q2.value === "Moon blocks Sun") score++;
+
+let q3 = document.querySelectorAll('input[name="q3"]:checked');
+let answers = [];
+
+q3.forEach(a => answers.push(a.value));
+
+if(answers.includes("Jupiter") && answers.includes("Saturn") && answers.length === 2){
+score++;
+}
+
+let q4 = document.getElementById("q4").value.toLowerCase();
+if(q4 === "jupiter") score++;
+
+let q5 = document.getElementById("q5").value.toLowerCase();
+if(q5.includes("milky way")) score++;
+
+document.getElementById("result").innerHTML =
+"Your Score: " + score + " / 5";
+
+document.getElementById("answers").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>

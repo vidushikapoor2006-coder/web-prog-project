@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>The Sun</title>
+<link rel="stylesheet" href="styles.css">
+
+<style>
+
+/* Space background */
+body{
+background:black;
+color:white;
+overflow-x:hidden;
+}
+
+/* Star design */
+.star{
+position:fixed;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation: twinkle 2s infinite alternate;
+}
+
+/* Twinkle animation */
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>The Sun</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="register.html">Register</a>
+<a href="sun.html">Sun</a>
+<a href="planets.html">Planets</a>
+<a href="eclipse.html">Eclipse</a>
+<a href="learning.html">Learning</a>
+<a href="assessment.html">Assessment</a>
+<a href="feedback_contact.html">Feedback/Contact</a>
+</nav>
+
+</header>
+
+<section class="box">
+
+<h2>About the Sun</h2>
+
+<p>
+The Sun is the star located at the center of the Solar System. It is an extremely large, almost perfectly round ball of hot plasma that produces 
+energy through nuclear fusion reactions in its core. This energy is released mainly as visible light and infrared radiation, while a small portion 
+is emitted as ultraviolet rays. The Sun is the primary source of energy that supports life on Earth.
+</p>
+
+<p>
+The Sun revolves around the center of the Milky Way galaxy at a distance of about 24,000 to 28,000 light-years. On average, it lies around 149.6 million
+kilometers away from Earth, which is equivalent to nearly 8 light-minutes. This distance is known as one astronomical unit (AU).
+</p>
+
+<p>
+Scientists believe the Sun formed nearly 4.6 billion years ago when a massive cloud of gas and dust collapsed under gravity. Most of the material 
+collected at the center to form the Sun, while the remaining matter spread out into a disk that later developed into the planets.
+</p>
+
+<h2>Sun Facts</h2>
+<ul>
+<li><strong>Age:</strong> About 4.6 billion years old</li>
+<li><strong>Mass:</strong> 1.989 × 10^30 kg (333,000 times Earth's mass)</li>
+<li><strong>Diameter:</strong> 1,392,684 km (109 times Earth's diameter)</li>
+<li><strong>Surface Temperature:</strong> About 5,778 K (5,505°C)</li>
+<li><strong>Core Temperature:</strong> About 15 million K</li>
+<li><strong>Composition:</strong> 73% Hydrogen, 25% Helium, 2% other elements</li>
+<li><strong>Rotation:</strong> 25 days at equator, 35 days at poles</li>
+</ul>
+
+<h2>Solar Activity</h2>
+<p>
+The Sun exhibits solar activity, including sunspots, solar flares, and coronal mass ejections. 
+These phenomena can affect Earth's magnetic field and cause auroras, as well as impact satellite 
+communications and power grids.
+</p>
+
+<img src="sun.jpeg" alt="Sun Image" style="width: 100%; max-width: 600px; border-radius: 10px; margin-top: 20px;">
+
+</section>
+
+<footer>
+© 2026 Solar System Project
+</footer>
+
+<script>
+
+/* Create random stars */
+
+function createStars(){
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div");
+star.className="star";
+
+star.style.top=Math.random()*window.innerHeight+"px";
+star.style.left=Math.random()*window.innerWidth+"px";
+
+document.body.appendChild(star);
+
+}
+
+}
+
+createStars();
+
+</script>
+
+</body>
+</html>

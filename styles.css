@@ -1,0 +1,176 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0b0f2b;
+    color: white;
+    margin: 0;
+}
+
+header {
+    background: #111;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: yellow;
+    margin: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+section {
+    padding: 20px;
+}
+
+img {
+    width: 300px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.box {
+    background: #1a1f4b;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+    
+}
+
+input, textarea {
+    width: 90%;
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: none;
+}
+
+input[type="submit"] {
+    background: yellow;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+footer {
+    background: black;
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+}
+
+marquee {
+    background: #222;
+    padding: 5px;
+    color: cyan;
+    font-weight: bold;
+}
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: #262b5f;
+    width: 220px;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.card a {
+    text-decoration: none;
+    color: yellow;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.card p {
+    font-size: 14px;
+    color: #ddd;
+}
+.option {
+    display: inline-block;
+    margin-right: 30px;
+    font-size: 18px;
+}
+video {
+    display: block;
+    margin: auto;
+    border-radius: 10px;
+}
+.planet-table {
+    width: 60%;
+    
+    border-collapse: collapse;
+    background-color: #0b1a3a;
+    color: white;
+    font-size: 10px;
+    border: 3px solid yellow;
+}
+
+.planet-table th,
+.planet-table td {
+    border: 2px solid yellow;
+    padding: 12px;
+    text-align: center;
+}
+
+.planet-table th {
+    background-color: yellow;
+    color: black;
+}
+
+.planet-table tr:hover {
+    background-color: #1c2d5a;
+}
+
+label{
+display:inline-block;
+margin-right:20px;
+}
+
+input[type="color"]{
+width:150px;
+height:50px;
+}
+
+#rocket{
+font-size:40px;
+margin-left:15px;
+position:relative;
+top:-5px;
+animation: float 2s infinite ease-in-out alternate;
+}
+
+@keyframes float{
+from{transform:translateY(0px);}
+to{transform:translateY(-6px);}
+}
+
+label {
+    margin-right: 15px; /* space between options */
+}
+
+/* Add this to your styles.css in the public folder */
+input, textarea, select {
+    background-color: #1a1f4b;
+    color: white;
+    border: 1px solid yellow;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    width: 100%;
+    max-width: 400px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: yellow;
+}

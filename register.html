@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration</title>
+<link rel="stylesheet" href="styles.css">
+
+<script>
+
+// COOKIE FUNCTIONS
+
+function setCookie(cname, cvalue, exdays) {
+let d = new Date();
+d.setTime(d.getTime() + (exdays*24*60*60*1000));
+let expires = "expires="+ d.toUTCString();
+document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+}
+
+function getCookie(cname) {
+let name = cname + "=";
+let decodedCookie = decodeURIComponent(document.cookie);
+let ca = decodedCookie.split(';');
+for(let i = 0; i < ca.length; i++) {
+let c = ca[i];
+while (c.charAt(0) == ' ') {
+c = c.substring(1);
+}
+if (c.indexOf(name) == 0) {
+return c.substring(name.length, c.length);
+}
+}
+return "";
+}
+
+// AUTO FILL NAME FROM COOKIE
+
+function checkCookie() {
+let user = getCookie("username");
+if (user != "") {
+document.getElementById("name").value = user;
+}
+}
+
+// FORM VALIDATION
+
+function validateForm(){
+
+let name = document.getElementById("name").value;
+let age = document.getElementById("age").value;
+let classSel = document.getElementById("class").value;
+let planet = document.getElementById("planet").value;
+
+let gender = document.getElementsByName("gender");
+let genderSelected = false;
+
+for(let i=0;i<gender.length;i++){
+if(gender[i].checked){
+genderSelected=true;
+}
+}
+
+if(name.length < 3){
+alert("Name must be at least 3 characters");
+return false;
+}
+
+if(age < 5 || age > 100){
+alert("Enter valid age between 5 and 100");
+return false;
+}
+
+if(!genderSelected){
+alert("Please select gender");
+return false;
+}
+
+if(classSel == ""){
+alert("Please select your class");
+return false;
+}
+
+if(planet == ""){
+alert("Please select your favorite planet");
+return false;
+}
+
+// SAVE COOKIE
+setCookie("username", name, 7);
+
+alert("Registration Successful!");
+
+return true;
+
+}
+
+</script>
+
+</head>
+
+<body onload="checkCookie()">
+
+<header>
+<h1>Student Registration</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="register.html">Register</a>
+<a href="sun.html">Sun</a>
+<a href="planets.html">Planets</a>
+<a href="eclipse.html">Eclipse</a>
+<a href="learning.html">Learning</a>
+<a href="assessment.html">Assessment</a>
+<a href="feedback_contact.html">Feedback/Contact</a>
+</nav>
+
+</header>
+
+<section class="box">
+
+<form onsubmit="return validateForm()">
+
+Name:<br>
+<input type="text" id="name" placeholder="Enter your name" required><br>
+
+Email:<br>
+<input type="email" placeholder="Enter email" required><br>
+
+Password:<br>
+<input type="password"><br>
+
+Age:<br>
+<input type="number" id="age" min="5" max="100"><br>
+
+Date of Birth:<br>
+<input type="date"><br>
+
+Gender:<br>
+
+<label>
+<input type="radio" name="gender"> Male
+</label>
+
+<label>
+<input type="radio" name="gender"> Female
+</label>
+
+<label>
+<input type="radio" name="gender"> Other
+</label>
+
+<br><br>
+
+Class:<br>
+
+<select id="class" required>
+<option value="" disabled selected>Choose your class</option>
+<option>6th</option>
+<option>7th</option>
+<option>8th</option>
+<option>9th</option>
+<option>10th</option>
+</select>
+
+<br><br>
+
+Subjects Interested In:<br>
+
+<label>
+<input type="checkbox"> Astronomy
+</label>
+
+<label>
+<input type="checkbox"> Physics
+</label>
+
+<label>
+<input type="checkbox"> Space Science
+</label>
+
+<label>
+<input type="checkbox"> Robotics
+</label>
+
+<br><br>
+
+Favorite Planet:<br>
+
+<select id="planet" required>
+<option value="" disabled selected>Choose your favorite planet</option>
+<option>Mercury</option>
+<option>Venus</option>
+<option>Earth</option>
+<option>Mars</option>
+<option>Jupiter</option>
+<option>Saturn</option>
+<option>Uranus</option>
+<option>Neptune</option>
+</select>
+
+<br><br>
+
+Upload Profile Photo:<br>
+<input type="file"><br>
+
+Interest Level in Astronomy:<br>
+
+<input type="range" min="1" max="10" step="1" style="width:300px;">
+
+<div style="width:300px; display:flex; justify-content:space-between;">
+<span>1</span>
+<span>2</span>
+<span>3</span>
+<span>4</span>
+<span>5</span>
+<span>6</span>
+<span>7</span>
+<span>8</span>
+<span>9</span>
+<span>10</span>
+</div>
+
+<br>
+
+Favorite Color:<br>
+<input type="color"><br>
+
+Comments:<br>
+<textarea rows="4" cols="40"></textarea><br>
+
+<input type="reset" value="Clear Form">
+<input type="submit" value="Register">
+
+</form>
+
+</section>
+
+<footer>
+© 2026 Solar System Project
+</footer>
+
+</body>
+</html>
